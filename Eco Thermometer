@@ -3,49 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eco Thermometer Widget</title>
+  <title>Eco Thermometer Demo</title>
   <style>
-    /* CSS STYLES */
     body {
-      margin: 0;
-      padding: 0;
-      background-color: #f4f6f9;
+      background: #eef2f5;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
     }
 
     .barometer-container {
-      width: 400px;
-      height: 400px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: transparent;
+      width: 350px;
+      height: 350px;
     }
 
     .barometer-container svg {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
     }
 
-    /* Ομαλή κίνηση & σωστό κέντρο περιστροφής για τη βελόνα */
     #barometer-needle {
       transform-origin: 200px 200px;
       transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .controls {
+      margin-top: 25px;
+      background: #ffffff;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    input[type=range] {
+      width: 200px;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <!-- HTML SVG WIDGET -->
   <div class="barometer-container">
     <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- Μεταλλικό Ντεγκραντέ -->
         <linearGradient id="metallicRing" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#e0e0e0"/>
           <stop offset="30%" stop-color="#a8a8a8"/>
@@ -54,223 +59,73 @@
           <stop offset="100%" stop-color="#cccccc"/>
         </linearGradient>
 
-        <!-- Σκιά -->
         <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
           <feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity="0.15"/>
         </filter>
       </defs>
 
-      <!-- 1. ΕΞΩΤΕΡΙΚΗ ΜΕΤΑΛΛΙΚΗ ΣΤΕΦΑΝΗ -->
       <circle cx="200" cy="200" r="185" fill="url(#metallicRing)" filter="url(#dropShadow)"/>
       <circle cx="200" cy="200" r="165" fill="#ffffff" stroke="#d0d0d0" stroke-width="2"/>
 
-      <!-- 2. ΧΡΩΜΑΤΙΣΤΑ ΤΟΞΑ (-60 έως +60) -->
       <g transform="rotate(135 200 200)" fill="none" stroke-width="16">
-        <!-- Ψύχος (-60°C έως -20°C) -->
         <circle cx="200" cy="200" r="145" stroke="#1e88e5" stroke-dasharray="227.7 942.5" stroke-dashoffset="0" />
-        
-        <!-- Ήπια / Δροσιά (-20°C έως 20°C) -->
         <circle cx="200" cy="200" r="145" stroke="#26a69a" stroke-dasharray="227.7 942.5" stroke-dashoffset="-227.7" />
-        
-        <!-- Ζέστη / Καύσωνας (20°C έως 60°C) -->
         <circle cx="200" cy="200" r="145" stroke="#e53935" stroke-dasharray="227.7 942.5" stroke-dashoffset="-455.4" />
       </g>
 
-      <!-- 3. ΧΑΡΑΞΕΙΣ & ΑΡΙΘΜΟΙ -->
       <g font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="middle">
-        <!-- -60 -->
         <line x1="97.5" y1="302.5" x2="111.6" y2="288.4" stroke="#333" stroke-width="2"/>
         <text x="124" y="276">-60</text>
-
-        <!-- -40 -->
         <line x1="55.0" y1="200.0" x2="75.0" y2="200.0" stroke="#333" stroke-width="2"/>
         <text x="96" y="205">-40</text>
-
-        <!-- -20 -->
         <line x1="97.5" y1="97.5" x2="111.6" y2="111.6" stroke="#333" stroke-width="2"/>
         <text x="128" y="132">-20</text>
-
-        <!-- 0 -->
         <line x1="200.0" y1="55.0" x2="200.0" y2="75.0" stroke="#d32f2f" stroke-width="3"/>
         <text x="200" y="96" fill="#d32f2f">0</text>
-
-        <!-- 20 -->
         <line x1="302.5" y1="97.5" x2="288.4" y2="111.6" stroke="#333" stroke-width="2"/>
         <text x="272" y="132">20</text>
-
-        <!-- 40 -->
         <line x1="345.0" y1="200.0" x2="325.0" y2="200.0" stroke="#333" stroke-width="2"/>
         <text x="304" y="205">40</text>
-
-        <!-- 60 -->
         <line x1="302.5" y1="302.5" x2="288.4" y2="288.4" stroke="#333" stroke-width="2"/>
         <text x="272" y="276">60</text>
       </g>
 
-      <!-- 4. ΚΕΙΜΕΝΑ -->
       <text x="200" y="165" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#444444" text-anchor="middle">TEMPERATURE</text>
       <text x="200" y="225" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#666666" text-anchor="middle">°C</text>
 
-      <!-- 5. ΨΗΦΙΑΚΗ ΟΘΟΝΗ -->
       <rect x="145" y="285" width="110" height="36" rx="6" fill="#c2cbba" stroke="#444444" stroke-width="2.5"/>
-      <text id="barometer-digital-val" x="200" y="311" font-family="'Courier New', monospace" font-size="24" font-weight="bold" fill="#111111" text-anchor="middle" letter-spacing="1">---</text>
+      <text id="barometer-digital-val" x="200" y="311" font-family="'Courier New', monospace" font-size="24" font-weight="bold" fill="#111111" text-anchor="middle" letter-spacing="1">0.0°</text>
 
-      <!-- 6. ΒΕΛΟΝΑ -->
-      <g id="barometer-needle">
+      <g id="barometer-needle" style="transform: rotate(-135deg);">
         <polygon points="200,210 195,200 200,75 205,200" fill="#d32f2f"/>
       </g>
 
-      <!-- Κεντρικό Καπάκι -->
       <circle cx="200" cy="200" r="14" fill="#e6e6e6" stroke="#b0b0b0" stroke-width="2"/>
       <circle cx="200" cy="200" r="8" fill="#cccccc"/>
     </svg>
   </div>
 
-  <!-- JAVASCRIPT / THINGSBOARD LOGIC -->
+  <div class="controls">
+    <label for="tempSlider"><b>Δοκιμή Θερμοκρασίας</b></label><br><br>
+    <input type="range" id="tempSlider" min="-60" max="60" value="0" step="0.5" oninput="updateGauge(this.value)">
+    <p style="margin-bottom:0;">Θερμοκρασία: <strong id="lbl">0</strong> °C</p>
+  </div>
+
   <script>
-    self.onInit = function() {
-      self.ctx.$scope.barometerNeedle = self.ctx.$container.find('#barometer-needle');
-      self.ctx.$scope.barometerDigital = self.ctx.$container.find('#barometer-digital-val');
-      
-      // Αρχική τοποθέτηση βελόνας στο min (-60°C -> -135deg)
-      self.ctx.$scope.barometerNeedle.css('transform', 'rotate(-135deg)');
-      
-      self.onDataUpdated();
-    };
+    function updateGauge(val) {
+      val = parseFloat(val);
+      document.getElementById('barometer-digital-val').textContent = val.toFixed(1) + "°";
+      document.getElementById('lbl').textContent = val;
 
-    self.onDataUpdated = function() {
-      if (self.ctx.data && self.ctx.data.length > 0) {
-        var cell = self.ctx.data[0];
-        if (cell.data && cell.data.length > 0) {
-          var latestData = cell.data[cell.data.length - 1];
-          var val = parseFloat(latestData[1]);
+      var minT = -60, maxT = 60;
+      var clampedVal = Math.max(minT, Math.min(maxT, val));
+      var angle = ((clampedVal - minT) / (maxT - minT)) * 270 - 135;
 
-          if (!isNaN(val)) {
-            // 1. Ενημέρωση Ψηφιακής Οθόνης
-            self.ctx.$scope.barometerDigital.text(val.toFixed(1) + "°");
+      document.getElementById('barometer-needle').style.transform = 'rotate(' + angle + 'deg)';
+    }
 
-            // 2. Υπολογισμός Γωνίας Βελόνας
-            var minT = -60;
-            var maxT = 60;
-            var clampedVal = Math.max(minT, Math.min(maxT, val));
-            var angle = ((clampedVal - minT) / (maxT - minT)) * 270 - 135;
-
-            // Εφαρμογή περιστροφής
-            self.ctx.$scope.barometerNeedle.css('transform', 'rotate(' + angle + 'deg)');
-          }
-        }
-      }
-    };
+    // Αρχικοποίηση στο 0°C
+    updateGauge(0);
   </script>
 </body>
 </html>
-# Eco Thermometer - ThingsBoard Custom Widget
-
-Οδηγίες τοποθέτησης του κώδικα στα αντίστοιχα πεδία του Custom Widget στο ThingsBoard:
-
-## 1. HTML Tab
-```html
-<div class="barometer-container">
-  <svg viewBox="0 0 400 400" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
-    <defs>
-      <linearGradient id="metallicRing" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#e0e0e0"/>
-        <stop offset="30%" stop-color="#a8a8a8"/>
-        <stop offset="50%" stop-color="#ffffff"/>
-        <stop offset="70%" stop-color="#888888"/>
-        <stop offset="100%" stop-color="#cccccc"/>
-      </linearGradient>
-      <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
-        <feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity="0.15"/>
-      </filter>
-    </defs>
-
-    <circle cx="200" cy="200" r="185" fill="url(#metallicRing)" filter="url(#dropShadow)"/>
-    <circle cx="200" cy="200" r="165" fill="#ffffff" stroke="#d0d0d0" stroke-width="2"/>
-
-    <g transform="rotate(135 200 200)" fill="none" stroke-width="16">
-      <circle cx="200" cy="200" r="145" stroke="#1e88e5" stroke-dasharray="227.7 942.5" stroke-dashoffset="0" />
-      <circle cx="200" cy="200" r="145" stroke="#26a69a" stroke-dasharray="227.7 942.5" stroke-dashoffset="-227.7" />
-      <circle cx="200" cy="200" r="145" stroke="#e53935" stroke-dasharray="227.7 942.5" stroke-dashoffset="-455.4" />
-    </g>
-
-    <g font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="middle">
-      <line x1="97.5" y1="302.5" x2="111.6" y2="288.4" stroke="#333" stroke-width="2"/>
-      <text x="124" y="276">-60</text>
-      <line x1="55.0" y1="200.0" x2="75.0" y2="200.0" stroke="#333" stroke-width="2"/>
-      <text x="96" y="205">-40</text>
-      <line x1="97.5" y1="97.5" x2="111.6" y2="111.6" stroke="#333" stroke-width="2"/>
-      <text x="128" y="132">-20</text>
-      <line x1="200.0" y1="55.0" x2="200.0" y2="75.0" stroke="#d32f2f" stroke-width="3"/>
-      <text x="200" y="96" fill="#d32f2f">0</text>
-      <line x1="302.5" y1="97.5" x2="288.4" y2="111.6" stroke="#333" stroke-width="2"/>
-      <text x="272" y="132">20</text>
-      <line x1="345.0" y1="200.0" x2="325.0" y2="200.0" stroke="#333" stroke-width="2"/>
-      <text x="304" y="205">40</text>
-      <line x1="302.5" y1="302.5" x2="288.4" y2="288.4" stroke="#333" stroke-width="2"/>
-      <text x="272" y="276">60</text>
-    </g>
-
-    <text x="200" y="165" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#444444" text-anchor="middle">TEMPERATURE</text>
-    <text x="200" y="225" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#666666" text-anchor="middle">°C</text>
-
-    <rect x="145" y="285" width="110" height="36" rx="6" fill="#c2cbba" stroke="#444444" stroke-width="2.5"/>
-    <text id="barometer-digital-val" x="200" y="311" font-family="'Courier New', monospace" font-size="24" font-weight="bold" fill="#111111" text-anchor="middle" letter-spacing="1">---</text>
-
-    <g id="barometer-needle">
-      <polygon points="200,210 195,200 200,75 205,200" fill="#d32f2f"/>
-    </g>
-
-    <circle cx="200" cy="200" r="14" fill="#e6e6e6" stroke="#b0b0b0" stroke-width="2"/>
-    <circle cx="200" cy="200" r="8" fill="#cccccc"/>
-  </svg>
-</div>
-.barometer-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: transparent;
-}
-
-.barometer-container svg {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-}
-
-#barometer-needle {
-  transform-origin: 200px 200px;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-self.onInit = function() {
-    self.ctx.$scope.barometerNeedle = self.ctx.$container.find('#barometer-needle');
-    self.ctx.$scope.barometerDigital = self.ctx.$container.find('#barometer-digital-val');
-    
-    self.ctx.$scope.barometerNeedle.css('transform', 'rotate(-135deg)');
-    
-    self.onDataUpdated();
-};
-
-self.onDataUpdated = function() {
-    if (self.ctx.data && self.ctx.data.length > 0) {
-        var cell = self.ctx.data[0];
-        if (cell.data && cell.data.length > 0) {
-            var latestData = cell.data[cell.data.length - 1];
-            var val = parseFloat(latestData[1]);
-
-            if (!isNaN(val)) {
-                self.ctx.$scope.barometerDigital.text(val.toFixed(1) + "°");
-
-                var minT = -60;
-                var maxT = 60;
-                var clampedVal = Math.max(minT, Math.min(maxT, val));
-                var angle = ((clampedVal - minT) / (maxT - minT)) * 270 - 135;
-
-                self.ctx.$scope.barometerNeedle.css('transform', 'rotate(' + angle + 'deg)');
-            }
-        }
-    }
-};
